@@ -3,6 +3,23 @@ spring:
     name: narissa-api
   profiles:
     default: local
+  jackson:
+    default-property-inclusion: non_null
 
 server:
   port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+narissa:
+  cors:
+    allowed-origins: http://localhost:3000
+  storage:
+    root-directory: ../uploads
