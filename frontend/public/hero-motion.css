@@ -1,0 +1,12 @@
+/* A calmer, more cinematic homepage entrance. */
+.hero-reveal.is-visible .hero-copy { animation: heroCopySlow 1.55s .18s both cubic-bezier(.16,1,.3,1); }
+.hero-reveal.is-visible .hero-reel { animation: heroReelSlow 1.8s .42s both cubic-bezier(.16,1,.3,1); }
+.hero-reveal.is-visible .hero-copy .eyebrow { animation: fadeLine .9s .35s both ease-out; }
+.hero-reveal.is-visible .hero-copy h1 { animation: fadeLine 1.2s .52s both ease-out; }
+.hero-reveal.is-visible .hero-copy .hero-description { animation: fadeLine 1s .76s both ease-out; }
+.hero-reveal.is-visible .hero-copy .button-row { animation: fadeLine .95s .95s both ease-out; }
+.hero-reveal.is-visible .hero-copy .hero-footnote { animation: fadeLine .8s 1.12s both ease-out; }
+@keyframes heroCopySlow { from { opacity:0; transform:translateY(46px); } to { opacity:1; transform:translateY(0); } }
+@keyframes heroReelSlow { from { opacity:0; transform:translateX(54px) scale(.94); } to { opacity:1; transform:translateX(0) scale(1); } }
+@keyframes fadeLine { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .hero-reveal.is-visible .hero-copy,.hero-reveal.is-visible .hero-reel,.hero-reveal.is-visible .hero-copy * { animation:none !important; } }
