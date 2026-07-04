@@ -1,0 +1,5 @@
+import { AccountNav, ArtworkVisual, SiteFooter, SiteHeader } from "../../site-ui";
+
+export default function WishlistPage() {
+  return <main><SiteHeader /><section className="shell account-page"><div className="account-head"><div><p className="eyebrow">My Narissa</p><h1>Saved with<br />a little love.</h1></div></div><div className="account-layout"><AccountNav active="Wishlist" /><div className="account-content"><div className="wishlist-grid"><article><a href="/artworks/golden-pause"><ArtworkVisual tone="ochre" /></a><div><span className="art-category">Paintings</span><h2>Golden Pause</h2><p>Oil pastel on canvas · ₹12,000</p><a className="mini-link" href="/artworks/golden-pause">View artwork →</a></div></article><article><a href="/artworks/blue-hour"><ArtworkVisual tone="rose" /></a><div><span className="art-category">Pastel Art</span><h2>Blue Hour</h2><p>Acrylic and pastel · ₹15,000</p><a className="mini-link" href="/artworks/blue-hour">View artwork →</a></div></article></div></div></div></section><SiteFooter /></main>;
+}
