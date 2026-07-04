@@ -1,3 +1,8 @@
 spring:
   application:
     name: narissa-api
+  profiles:
+    default: local
+
+server:
+  port: 8080
