@@ -1,3 +1,5 @@
+@import "./inner.css";
+
 /* Explicit scroll motion: elements begin hidden and animate when the page observer adds is-visible. */
 .reveal { opacity: 0; transform: translateY(34px); transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -41,7 +43,6 @@
 .art-card:hover .orb { animation: pulseShape 1.7s ease-in-out infinite; }
 .art-card:hover .stroke.one { animation: brushShift 1.3s ease-in-out infinite alternate; }
 
-/* Artist console: visual route at /admin before real authentication is connected. */
 .admin-page { min-height: 100vh; display: grid; grid-template-columns: 245px 1fr; background: #f5efe7; color: var(--ink); font-family: "DM Sans", Arial, sans-serif; }
 .admin-sidebar { display: flex; flex-direction: column; gap: 44px; padding: 34px 25px; border-right: 1px solid #dcd0c4; background: #fffdf9; }
 .admin-brand { color: var(--ink); text-decoration: none; font-family: "Playfair Display", Georgia, serif; font-size: 31px; line-height: 1; }
