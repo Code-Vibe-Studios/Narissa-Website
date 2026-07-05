@@ -6,12 +6,13 @@ import {
   formatInr,
   getPublicArtwork,
   toneForCategory,
+  type ArtworkDetail,
 } from "../../lib/narissa-api";
 
 export default async function ArtworkDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  let artwork;
+  let artwork: ArtworkDetail;
   try {
     artwork = await getPublicArtwork(slug);
   } catch (error) {
