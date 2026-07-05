@@ -16,7 +16,8 @@ import java.util.UUID;
 public class AdminOtpChallenge {
 
     @Id
-    private UUID id;
+    @Column(length = 36)
+    private String id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "admin_user_id", nullable = false)
@@ -37,12 +38,11 @@ public class AdminOtpChallenge {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected AdminOtpChallenge() {
-    }
+    protected AdminOtpChallenge() { }
 
     public static AdminOtpChallenge create(AdminUser user, String codeHash, Instant expiresAt) {
         AdminOtpChallenge challenge = new AdminOtpChallenge();
-        challenge.id = UUID.randomUUID();
+        challenge.id = UUID.randomUUID().toString();
         challenge.adminUser = user;
         challenge.codeHash = codeHash;
         challenge.expiresAt = expiresAt;
@@ -51,19 +51,9 @@ public class AdminOtpChallenge {
         return challenge;
     }
 
-    public boolean canAttemptAt(Instant now) {
-        return consumedAt == null && remainingAttempts > 0 && expiresAt.isAfter(now);
-    }
-
-    public boolean matches(String code, org.springframework.security.crypto.password.PasswordEncoder encoder) {
-        remainingAttempts--;
-        return encoder.matches(code, codeHash);
-    }
-
-    public void consume(Instant now) {
-        consumedAt = now;
-    }
-
-    public UUID getId() { return id; }
+    public boolean canAttemptAt(Instant now) { return consumedAt == null && remainingAttempts > 0 && expiresAt.isAfter(now); }
+    public boolean matches(String code, org.springframework.security.crypto.password.PasswordEncoder encoder) { remainingAttempts--; return encoder.matches(code, codeHash); }
+    public void consume(Instant now) { consumedAt = now; }
+    public String getId() { return id; }
     public AdminUser getAdminUser() { return adminUser; }
 }
